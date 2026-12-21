@@ -1,0 +1,16 @@
+CompileFlags:
+  Remove:
+    - -G
+    - -arch=*
+    - -Xcompiler*
+    - -Xlinker*
+    - -forward-unknown-to-host-compiler
+    - -Wno-deprecated-gpu-targets
+---
+If:
+  PathMatch: .*\.cu
+CompileFlags:
+  Add:
+    - -xcuda
+    - --cuda-path=/usr/local/cuda-12.9
+    - --cuda-gpu-arch=sm_61
